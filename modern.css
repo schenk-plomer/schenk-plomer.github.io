@@ -1170,45 +1170,14 @@ footer {
 .slide { pointer-events: none; }
 .slide.active { pointer-events: auto; }
 
-/* Recruiting-Band: eigener Abschnitt unter dem Hero (NICHT im Slider).
-   In-flow Flexbox – kippt nie zusammen, auch wenn CSS spaet laedt. */
-.jobs-band { background: #1b2460; padding: 2.5rem 0 0; }
-.jobs-band-head {
-  margin: 0 0 1.5rem; text-align: center; color: #fff; text-transform: uppercase;
-  font-size: clamp(1.8rem, 3.6vw, 3.2rem); line-height: 1;
+/* Recruiting-Streifen: dezenter, gelber Hinweisbalken unter dem Hero */
+.job-strip { background: #fae067; }
+.job-strip a {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem 1.5rem; flex-wrap: wrap;
+  color: #211961; font-weight: 700; padding: 0.95rem 5%; text-align: center; text-decoration: none;
 }
-.jobs-band-head .tape {
-  display: inline-block; background: #fae067; color: #fff !important; font-weight: 400; text-transform: none;
-  font-size: 1.3em; padding: 0.02em 0.3em 0.1em; transform: rotate(-3deg);
-  clip-path: polygon(0 8%, 99% 0, 100% 92%, 1.5% 100%); text-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
-}
-.jobs-band-grid { display: flex; flex-wrap: wrap; }
-.job-col {
-  position: relative; flex: 1 1 320px; min-height: 460px; display: flex; align-items: flex-end;
-  padding: 2.5rem; overflow: hidden; color: #fff; text-decoration: none;
-  background-size: cover; background-position: center bottom; background-repeat: no-repeat;
-}
-.job-col.cold { background-color: #2b3f97; }
-.job-col.warm { background-color: #4b3a6e; }
-.job-col::before {
-  content: ''; position: absolute; inset: 0; z-index: 0; transition: opacity 0.25s ease;
-}
-.job-col.cold::before { background: linear-gradient(180deg, rgba(27, 36, 96, 0.15) 0%, rgba(27, 36, 96, 0.8) 100%); }
-.job-col.warm::before { background: linear-gradient(180deg, rgba(43, 25, 60, 0.15) 0%, rgba(43, 25, 60, 0.82) 100%); }
-.job-col:hover::before, .job-col:focus-visible::before { opacity: 0.8; }
-.job-col-inner { position: relative; z-index: 1; }
-.job-col:hover, .job-col:focus-visible { color: #fff; }
-.job-col:focus-visible { outline: 4px solid #fae067; outline-offset: -6px; }
-.job-col .claim {
-  display: block; font-family: var(--font-heading); font-weight: 900; text-transform: uppercase;
-  font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.05; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
-}
-.job-col .role { display: block; font-weight: 600; font-size: 1.1rem; margin: 0.5rem 0 1.1rem; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
-.job-col .go {
-  display: inline-block; background: #fae067; color: #211961; font-weight: 700;
-  padding: 0.7rem 1.4rem; border-radius: var(--radius-full); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-}
-.job-col:hover .go { background: #fff; }
+.job-strip a:hover { background: #ffe98a; color: #211961; }
+.job-strip u { text-underline-offset: 4px; }
 
 .job-feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
 .job-feature {
@@ -1240,12 +1209,6 @@ footer {
 .job-cols li { margin-bottom: 0.6rem; color: var(--text-secondary); }
 
 @media (max-width: 768px) {
-  .jobs-band { padding-top: 2rem; }
-  .jobs-band-head { font-size: 1.7rem; margin-bottom: 1rem; }
-  .jobs-band-grid { flex-direction: column; }
-  .job-col { flex: 1 1 auto; width: 100%; min-height: 300px; padding: 1.75rem; }
-  .job-col .claim { font-size: 1.5rem; }
-  .job-col .role { font-size: 1rem; margin: 0.4rem 0 0.9rem; }
   .job-feature-grid { grid-template-columns: 1fr; }
   .job-feature { min-height: 340px; }
   .job-hero { align-items: flex-start; min-height: 0; padding: 110px 0 330px; }
@@ -1259,5 +1222,5 @@ footer {
 @media (max-width: 768px) { .klima-foto .rahmen { transform: none; } .klima-foto img { height: 220px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .job-col::before, .job-feature { transition: none; }
+  .job-feature { transition: none; }
 }
