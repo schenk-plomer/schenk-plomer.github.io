@@ -1164,3 +1164,109 @@ footer {
   /* Platz, damit der Button die Footer-Rechtslinks nicht verdeckt */
   footer { padding-bottom: 6rem; }
 }
+
+/* ===== Recruiting: Kaeltemonteur / Heizungsbauer ===== */
+/* Nur der sichtbare Slide darf Klicks annehmen (sonst liegt der letzte Slide darueber) */
+.slide { pointer-events: none; }
+.slide.active { pointer-events: auto; }
+
+.slide-jobs { background: #1b2460; }
+.slide-jobs::after { display: none; }
+.jobs-head {
+  position: absolute; z-index: 3; top: 96px; left: 0; right: 0; text-align: center; pointer-events: none;
+}
+.jobs-head h1 {
+  display: inline-flex; align-items: center; gap: 0.35em; margin: 0; color: #fff; text-transform: uppercase;
+  font-size: clamp(1.9rem, 3.6vw, 3.4rem); line-height: 1; text-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+}
+.jobs-head .tape {
+  display: inline-block; background: #fae067; padding: 0.02em 0.32em 0.1em; transform: rotate(-3deg);
+  clip-path: polygon(0 8%, 99% 0, 100% 92%, 1.5% 100%);
+}
+.jobs-head .tape .network-font { color: #fff !important; font-size: 1.35em; text-transform: none; font-weight: 400; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
+.job-half {
+  position: absolute; top: 0; bottom: 0; width: 54%; overflow: hidden; color: #fff; text-decoration: none; display: block;
+}
+.job-half:hover, .job-half:focus-visible { color: #fff; }
+.job-half.cold { left: 0; clip-path: polygon(0 0, 100% 0, 85.2% 100%, 0 100%); z-index: 2; }
+.job-half.warm { right: 0; z-index: 1; }
+.job-half .pic {
+  position: absolute; inset: 0; background-size: cover; background-position: right bottom; transition: transform 0.7s ease;
+}
+.job-half.cold .pic { right: 7%; background-position: right bottom; }
+.job-half.warm .pic { left: 0; }
+.job-half.warm { background: #4b3a6e; }
+.job-half.cold { background: #2b3f97; }
+.job-half:hover .pic, .job-half:focus-visible .pic { transform: scale(1.035); }
+.job-half .txt { position: absolute; z-index: 2; top: clamp(196px, 25vh, 250px); left: max(6%, calc((100vw - 1280px) / 2)); }
+.job-half.warm .txt { left: 17%; }
+.job-half .claim { display: block; font-family: var(--font-heading); font-weight: 900; text-transform: uppercase; font-size: clamp(1.5rem, 2.5vw, 2.4rem); line-height: 1.05; text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+.job-half .role { display: block; font-weight: 600; font-size: 1.1rem; margin: 0.5rem 0 1.1rem; }
+.job-half .go { display: inline-block; background: #fae067; color: #211961; font-weight: 700; padding: 0.7rem 1.4rem; border-radius: var(--radius-full); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+.job-half:hover .go { background: #fff; }
+.job-half:focus-visible { outline: 4px solid #fae067; outline-offset: -6px; }
+
+.job-strip { background: #fae067; }
+.job-strip a {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem 1.5rem; flex-wrap: wrap;
+  color: #211961; font-weight: 700; padding: 0.95rem 5%; text-align: center; text-decoration: none;
+}
+.job-strip a:hover { background: #ffe98a; color: #211961; }
+.job-strip u { text-underline-offset: 4px; }
+
+.job-feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.job-feature {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-start; min-height: 400px; padding: 1.75rem;
+  border-radius: var(--radius-md); overflow: hidden; color: #fff; text-decoration: none;
+  background-size: cover; background-position: right bottom; box-shadow: var(--shadow-lg); transition: transform 0.25s ease;
+}
+.job-feature:hover { color: #fff; transform: translateY(-4px); }
+.job-feature h3 { color: #fff; margin: 0.35rem 0 0.4rem; font-size: 1.5rem; }
+.job-feature .claim { font-weight: 700; color: #fae067; }
+.job-feature .go { margin-top: auto; align-self: flex-start; background: #fae067; color: #211961; font-weight: 700; padding: 0.65rem 1.25rem; border-radius: var(--radius-full); }
+
+/* Stellenseiten */
+.job-hero { position: relative; min-height: 620px; display: flex; align-items: center; padding: 120px 0 60px; overflow: hidden; color: #fff; }
+.job-hero > .container { position: relative; z-index: 2; }
+.job-hero .pic { position: absolute; inset: 0 0 0 auto; width: min(100%, 1100px); background: right bottom / cover no-repeat; -webkit-mask-image: linear-gradient(to right, transparent, #000 38%); mask-image: linear-gradient(to right, transparent, #000 38%); }
+.job-hero h1 { color: #fff; margin: 0.4rem 0 1rem; font-size: clamp(2rem, 4.4vw, 3.6rem); line-height: 1.08; text-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.job-hero .claim { font-weight: 700; font-size: 1.2rem; color: #fae067; }
+.job-hero .lead { color: rgba(255, 255, 255, 0.92); font-size: 1.1rem; max-width: 460px; }
+.job-hero .box { max-width: 560px; }
+.job-facts { list-style: none; padding: 0; margin: 1.25rem 0 1.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.job-facts li { background: rgba(0, 0, 0, 0.28); border-radius: var(--radius-full); padding: 0.4rem 0.95rem; font-size: 0.92rem; font-weight: 600; }
+.btn-yellow { background: #fae067; color: #211961; }
+.btn-yellow:hover { background: #fff; color: #211961; transform: translateY(-2px); }
+.job-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+.job-cols > div { background: #fff; border: 1px solid rgba(0, 0, 0, 0.06); border-radius: var(--radius-md); padding: 2rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); }
+.job-cols h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+.job-cols ul { padding-left: 1.15rem; margin: 0; }
+.job-cols li { margin-bottom: 0.6rem; color: var(--text-secondary); }
+
+@media (max-width: 768px) {
+  .jobs-head { top: 92px; }
+  .jobs-head h1 { font-size: 1.55rem; }
+  .job-half, .job-half.cold, .job-half.warm { left: 0; right: 0; width: 100%; clip-path: none; }
+  .job-half.cold { top: 0; bottom: 45%; }
+  .job-half.warm { top: 55%; bottom: 0; }
+  .job-half.cold .pic, .job-half.warm .pic { left: 0; right: 0; }
+  .job-half.cold .txt { top: 155px; left: 1.25rem; }
+  .job-half.warm .txt { top: 1.1rem; left: 1.25rem; }
+  .job-half .claim { font-size: 1.35rem; }
+  .job-half .role { font-size: 0.95rem; margin: 0.3rem 0 0.7rem; }
+  .job-half .go { padding: 0.5rem 1rem; font-size: 0.9rem; }
+  .job-feature-grid { grid-template-columns: 1fr; }
+  .job-feature { min-height: 340px; }
+  .job-hero { align-items: flex-start; min-height: 0; padding: 110px 0 330px; }
+  .job-hero .pic { inset: auto 0 0 0; width: 100%; height: 360px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%); mask-image: linear-gradient(to bottom, transparent, #000 30%); }
+}
+/* Klima-Bereich Startseite: Foto statt Vierer-Kacheln */
+.klima-foto { margin: 0; }
+.klima-foto .rahmen { display: block; overflow: hidden; transform: rotate(2deg); border: 8px solid #fff; box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.4); }
+.klima-foto img { display: block; width: 100%; height: 330px; object-fit: cover; object-position: 38% 50%; }
+.klima-foto figcaption { color: #fff; font-weight: 600; font-size: 0.95rem; text-align: center; margin-top: 1.75rem; }
+@media (max-width: 768px) { .klima-foto .rahmen { transform: none; } .klima-foto img { height: 220px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .job-half .pic, .job-feature { transition: none; }
+}
