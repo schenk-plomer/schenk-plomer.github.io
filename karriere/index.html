@@ -134,6 +134,21 @@
           <h2>Offene <span class="network-font">Stellen</span></h2>
           <p>Da unser Unternehmen stetig wächst, sind wir immer auf der Suche nach neuen motivierten Talenten. Auch Initiativbewerbungen sind jederzeit willkommen!</p>
           
+          <div class="job-feature-grid" style="margin-top: 2rem;">
+        <a class="job-feature" href="/karriere/kaeltemonteur/" style="background-color: #2b3f97; background-image: url('/uploads/karriere/kaeltemonteur.jpg');">
+          <span class="claim">Cooler wird’s nicht. Kälter schon.</span>
+          <h3>Kältemonteur (m/w/d)</h3>
+          <span>Übertarifliche Bezahlung, Firmen-PKW auch privat</span>
+          <span class="go">Zur Stelle →</span>
+        </a>
+        <a class="job-feature" href="/karriere/heizungsbauer/" style="background-color: #4b3a6e; background-image: url('/uploads/karriere/heizungsbauer.jpg');">
+          <span class="claim">Cooler wird’s nicht. Wärmer schon.</span>
+          <h3>Heizungsbauer (m/w/d)</h3>
+          <span>Übertarifliche Bezahlung, Firmen-PKW auch privat</span>
+          <span class="go">Zur Stelle →</span>
+        </a>
+          </div>
+
           <div style="margin-top: 3rem;">
             <!-- Category: Vollzeit -->
             <h3 style="color: var(--brand-blue); border-bottom: 2px solid var(--bg-accent); padding-bottom: 0.5rem;">Fachkräfte & Monteure (Vollzeit)</h3>
@@ -229,6 +244,8 @@
                 <label for="bw-position" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--text-secondary);">Interessiert an *</label>
                 <select id="bw-position" name="position" required style="width: 100%; padding: 0.75rem; border: 2px solid #e2e2e2; border-radius: 8px; font-family: var(--font-body); font-size: 1rem; background: white; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--brand-blue)'" onblur="this.style.borderColor='#e2e2e2'">
                   <option value="">Bitte wählen...</option>
+                  <option value="Kältemonteur">Kältemonteur</option>
+                  <option value="Heizungsbauer">Heizungsbauer</option>
                   <option value="Monteur / Obermonteur">Monteur / Obermonteur</option>
                   <option value="Systemplaner / Zeichner">Systemplaner / Zeichner</option>
                   <option value="Ausbildungsplatz">Ausbildungsplatz</option>
@@ -252,11 +269,18 @@
 
               <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 1rem; margin-top: 0.5rem;">Jetzt bewerben →</button>
             </form>
-            <div id="bewerbungSuccess" style="display:none; background:#e8f5e9; border:2px solid #4caf50; border-radius:8px; padding:1.5rem 2rem; text-align:center; margin-top:1rem;">
-              <h3 style="color:#2e7d32; margin-bottom:0.5rem;">Bewerbung versendet!</h3>
-              <p>Vielen Dank für Ihr Interesse. Wir melden uns in Kürze bei Ihnen.</p>
+            <div id="bewerbungSuccess" role="status" style="display:none; background:#fff8d9; border:2px solid #fae067; border-radius:8px; padding:1.25rem 1.5rem; margin-top:1rem;">
+              <h3 style="margin-bottom:0.5rem;">Fast geschafft!</h3>
+              <p style="margin-bottom:0.75rem;">Dein Mailprogramm öffnet sich mit der fertigen Bewerbung. <strong>Bitte schick die E-Mail dort noch ab.</strong></p>
+              <p style="margin:0;">Es öffnet sich nichts? Ruf uns an: <a href="tel:+4987039226-0">+49 8703 / 9226-0</a> oder schreib an <a href="mailto:info@schenk-plomer.de">info@schenk-plomer.de</a>.</p>
             </div>
             <script>
+            // Stelle aus dem Link vorauswählen, z. B. /karriere/?stelle=Heizungsbauer#bewerbung
+            (function () {
+              const wunsch = new URLSearchParams(location.search).get('stelle');
+              const sel = document.getElementById('bw-position');
+              if (wunsch && [...sel.options].some(o => o.value === wunsch)) sel.value = wunsch;
+            })();
             function submitBewerbung(e) {
               e.preventDefault();
               const f = document.getElementById('bewerbungForm');
@@ -271,7 +295,6 @@
                 `KURZBEWERBUNG\n=============================\n\nName: ${name}\nE-Mail: ${email}\nTelefon: ${tel}\n\nInteressiert an: ${pos}\nLebenslauf/LinkedIn: ${cv}\n`
               );
               window.location.href = `mailto:info@schenk-plomer.de?subject=${subject}&body=${body}`;
-              f.style.display = 'none';
               document.getElementById('bewerbungSuccess').style.display = 'block';
             }
             </script>
