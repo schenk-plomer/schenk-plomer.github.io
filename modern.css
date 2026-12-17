@@ -1170,49 +1170,45 @@ footer {
 .slide { pointer-events: none; }
 .slide.active { pointer-events: auto; }
 
-.slide-jobs { background: #1b2460; }
-.slide-jobs::after { display: none; }
-.jobs-head {
-  position: absolute; z-index: 3; top: 96px; left: 0; right: 0; text-align: center; pointer-events: none;
+/* Recruiting-Band: eigener Abschnitt unter dem Hero (NICHT im Slider).
+   In-flow Flexbox – kippt nie zusammen, auch wenn CSS spaet laedt. */
+.jobs-band { background: #1b2460; padding: 2.5rem 0 0; }
+.jobs-band-head {
+  margin: 0 0 1.5rem; text-align: center; color: #fff; text-transform: uppercase;
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem); line-height: 1;
 }
-.jobs-head h1 {
-  display: inline-flex; align-items: center; gap: 0.35em; margin: 0; color: #fff; text-transform: uppercase;
-  font-size: clamp(1.9rem, 3.6vw, 3.4rem); line-height: 1; text-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+.jobs-band-head .tape {
+  display: inline-block; background: #fae067; color: #fff !important; font-weight: 400; text-transform: none;
+  font-size: 1.3em; padding: 0.02em 0.3em 0.1em; transform: rotate(-3deg);
+  clip-path: polygon(0 8%, 99% 0, 100% 92%, 1.5% 100%); text-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
 }
-.jobs-head .tape {
-  display: inline-block; background: #fae067; padding: 0.02em 0.32em 0.1em; transform: rotate(-3deg);
-  clip-path: polygon(0 8%, 99% 0, 100% 92%, 1.5% 100%);
+.jobs-band-grid { display: flex; flex-wrap: wrap; }
+.job-col {
+  position: relative; flex: 1 1 320px; min-height: 460px; display: flex; align-items: flex-end;
+  padding: 2.5rem; overflow: hidden; color: #fff; text-decoration: none;
+  background-size: cover; background-position: center bottom; background-repeat: no-repeat;
 }
-.jobs-head .tape .network-font { color: #fff !important; font-size: 1.35em; text-transform: none; font-weight: 400; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); }
-.job-half {
-  position: absolute; top: 0; bottom: 0; width: 54%; overflow: hidden; color: #fff; text-decoration: none; display: block;
+.job-col.cold { background-color: #2b3f97; }
+.job-col.warm { background-color: #4b3a6e; }
+.job-col::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; transition: opacity 0.25s ease;
 }
-.job-half:hover, .job-half:focus-visible { color: #fff; }
-.job-half.cold { left: 0; clip-path: polygon(0 0, 100% 0, 85.2% 100%, 0 100%); z-index: 2; }
-.job-half.warm { right: 0; z-index: 1; }
-.job-half .pic {
-  position: absolute; inset: 0; background-size: cover; background-position: right bottom; transition: transform 0.7s ease;
+.job-col.cold::before { background: linear-gradient(180deg, rgba(27, 36, 96, 0.15) 0%, rgba(27, 36, 96, 0.8) 100%); }
+.job-col.warm::before { background: linear-gradient(180deg, rgba(43, 25, 60, 0.15) 0%, rgba(43, 25, 60, 0.82) 100%); }
+.job-col:hover::before, .job-col:focus-visible::before { opacity: 0.8; }
+.job-col-inner { position: relative; z-index: 1; }
+.job-col:hover, .job-col:focus-visible { color: #fff; }
+.job-col:focus-visible { outline: 4px solid #fae067; outline-offset: -6px; }
+.job-col .claim {
+  display: block; font-family: var(--font-heading); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.05; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
 }
-.job-half.cold .pic { right: 7%; background-position: right bottom; }
-.job-half.warm .pic { left: 0; }
-.job-half.warm { background: #4b3a6e; }
-.job-half.cold { background: #2b3f97; }
-.job-half:hover .pic, .job-half:focus-visible .pic { transform: scale(1.035); }
-.job-half .txt { position: absolute; z-index: 2; top: clamp(196px, 25vh, 250px); left: max(6%, calc((100vw - 1280px) / 2)); }
-.job-half.warm .txt { left: 17%; }
-.job-half .claim { display: block; font-family: var(--font-heading); font-weight: 900; text-transform: uppercase; font-size: clamp(1.5rem, 2.5vw, 2.4rem); line-height: 1.05; text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
-.job-half .role { display: block; font-weight: 600; font-size: 1.1rem; margin: 0.5rem 0 1.1rem; }
-.job-half .go { display: inline-block; background: #fae067; color: #211961; font-weight: 700; padding: 0.7rem 1.4rem; border-radius: var(--radius-full); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
-.job-half:hover .go { background: #fff; }
-.job-half:focus-visible { outline: 4px solid #fae067; outline-offset: -6px; }
-
-.job-strip { background: #fae067; }
-.job-strip a {
-  display: flex; align-items: center; justify-content: center; gap: 0.5rem 1.5rem; flex-wrap: wrap;
-  color: #211961; font-weight: 700; padding: 0.95rem 5%; text-align: center; text-decoration: none;
+.job-col .role { display: block; font-weight: 600; font-size: 1.1rem; margin: 0.5rem 0 1.1rem; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
+.job-col .go {
+  display: inline-block; background: #fae067; color: #211961; font-weight: 700;
+  padding: 0.7rem 1.4rem; border-radius: var(--radius-full); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
-.job-strip a:hover { background: #ffe98a; color: #211961; }
-.job-strip u { text-underline-offset: 4px; }
+.job-col:hover .go { background: #fff; }
 
 .job-feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
 .job-feature {
@@ -1244,17 +1240,12 @@ footer {
 .job-cols li { margin-bottom: 0.6rem; color: var(--text-secondary); }
 
 @media (max-width: 768px) {
-  .jobs-head { top: 92px; }
-  .jobs-head h1 { font-size: 1.55rem; }
-  .job-half, .job-half.cold, .job-half.warm { left: 0; right: 0; width: 100%; clip-path: none; }
-  .job-half.cold { top: 0; bottom: 45%; }
-  .job-half.warm { top: 55%; bottom: 0; }
-  .job-half.cold .pic, .job-half.warm .pic { left: 0; right: 0; }
-  .job-half.cold .txt { top: 155px; left: 1.25rem; }
-  .job-half.warm .txt { top: 1.1rem; left: 1.25rem; }
-  .job-half .claim { font-size: 1.35rem; }
-  .job-half .role { font-size: 0.95rem; margin: 0.3rem 0 0.7rem; }
-  .job-half .go { padding: 0.5rem 1rem; font-size: 0.9rem; }
+  .jobs-band { padding-top: 2rem; }
+  .jobs-band-head { font-size: 1.7rem; margin-bottom: 1rem; }
+  .jobs-band-grid { flex-direction: column; }
+  .job-col { flex: 1 1 auto; width: 100%; min-height: 300px; padding: 1.75rem; }
+  .job-col .claim { font-size: 1.5rem; }
+  .job-col .role { font-size: 1rem; margin: 0.4rem 0 0.9rem; }
   .job-feature-grid { grid-template-columns: 1fr; }
   .job-feature { min-height: 340px; }
   .job-hero { align-items: flex-start; min-height: 0; padding: 110px 0 330px; }
@@ -1268,5 +1259,5 @@ footer {
 @media (max-width: 768px) { .klima-foto .rahmen { transform: none; } .klima-foto img { height: 220px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .job-half .pic, .job-feature { transition: none; }
+  .job-col::before, .job-feature { transition: none; }
 }

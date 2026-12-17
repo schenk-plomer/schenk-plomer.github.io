@@ -10,7 +10,7 @@
     content="Schenk & Plomer GmbH - Ihr verlässlicher Spezialist für die Herstellung, Installation und Wartung hochwertiger Klima- und Lüftungsanlagen seit 1993.">
 
   <!-- Modern Font & Styling -->
-  <link rel="stylesheet" href="/modern.css">
+  <link rel="stylesheet" href="/modern.css?v=20261217b">
   <link rel="shortcut icon" type="image/ico" href="/favicon.png">
 
 
@@ -187,27 +187,6 @@
         </div>
       </div>
 
-      <!-- Slide 1 – Recruiting: Kältemonteur / Heizungsbauer -->
-      <div class="slide slide-jobs">
-        <div class="jobs-head"><h1><span class="tape"><span class="network-font">Cooler</span></span> wird’s nicht.</h1></div>
-          <a class="job-half cold" href="/karriere/kaeltemonteur/">
-            <span class="pic" style="background-image: url('/uploads/karriere/kaeltemonteur.jpg');"></span>
-            <span class="txt">
-              <span class="claim">Kälter schon.</span>
-              <span class="role">Kältemonteur (m/w/d) gesucht</span>
-              <span class="go">Zur Stelle →</span>
-            </span>
-          </a>
-          <a class="job-half warm" href="/karriere/heizungsbauer/">
-            <span class="pic" style="background-image: url('/uploads/karriere/heizungsbauer.jpg');"></span>
-            <span class="txt">
-              <span class="claim">Wärmer schon.</span>
-              <span class="role">Heizungsbauer (m/w/d) gesucht</span>
-              <span class="go">Zur Stelle →</span>
-            </span>
-          </a>
-      </div>
-
       <!-- Slide 2 – Privat Klimatisieren -->
       <div class="slide" style="background-image: url('/uploads/slider/Slider_Klimatisieren.jpg');">
         <div class="container slide-container">
@@ -286,10 +265,26 @@
     </div>
   </section>
 
-  <!-- Recruiting-Streifen -->
-  <div class="job-strip">
-    <a href="/karriere/#stellen"><span>Wir suchen Kältemonteure und Heizungsbauer (m/w/d)</span> <u>Jetzt ansehen →</u></a>
-  </div>
+  <!-- Recruiting-Band: immer sichtbar, zwei anklickbare Hälften -->
+  <section class="jobs-band" aria-label="Offene Stellen">
+    <h2 class="jobs-band-head"><span class="tape network-font">Cooler</span> wird’s nicht.</h2>
+    <div class="jobs-band-grid">
+      <a class="job-col cold" href="/karriere/kaeltemonteur/" style="background-image: url('/uploads/karriere/kaeltemonteur.jpg');">
+        <span class="job-col-inner">
+          <span class="claim">Kälter schon.</span>
+          <span class="role">Kältemonteur (m/w/d) gesucht</span>
+          <span class="go">Zur Stelle →</span>
+        </span>
+      </a>
+      <a class="job-col warm" href="/karriere/heizungsbauer/" style="background-image: url('/uploads/karriere/heizungsbauer.jpg');">
+        <span class="job-col-inner">
+          <span class="claim">Wärmer schon.</span>
+          <span class="role">Heizungsbauer (m/w/d) gesucht</span>
+          <span class="go">Zur Stelle →</span>
+        </span>
+      </a>
+    </div>
+  </section>
 
   <!-- Facts Bar — Prominent Company Stats -->
   <section class="facts-bar">
@@ -955,7 +950,7 @@
   </script>
 
   <a href="/kontakt/" class="mobile-cta">Angebot anfragen</a>
-  <script src="/snow.js" defer></script>
+  <script src="/snow.js?v=20261217b" defer></script>
 </body>
 
 </html>
