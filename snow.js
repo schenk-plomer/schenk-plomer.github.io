@@ -22,6 +22,17 @@
     var particles = [];
     var rings = [];
 
+    // Zeigerposition – Schnee weicht der Maus / dem Finger aus
+    var mx = -9999, my = -9999, hasPointer = false;
+    var REPEL = 95;
+    function setPointer(x, y) { mx = x; my = y; hasPointer = true; }
+    window.addEventListener('mousemove', function (e) { setPointer(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener('mouseout', function (e) { if (!e.relatedTarget) hasPointer = false; }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener('touchend', function () { hasPointer = false; }, { passive: true });
+
     function count() {
       // Dichter Schneefall, an die Fläche gekoppelt, auf Mobil weniger
       var base = (w * h) / 11000;
@@ -144,6 +155,19 @@
         var f = flakes[i];
         f.y += f.s;
         f.x += Math.sin(angle + f.d) * 0.6;     // sanftes seitliches Driften
+
+        // Schnee weicht dem Zeiger aus
+        if (hasPointer) {
+          var dx = f.x - mx, dy = f.y - my;
+          var dist2 = dx * dx + dy * dy;
+          if (dist2 < REPEL * REPEL && dist2 > 0.01) {
+            var dist = Math.sqrt(dist2);
+            var force = (REPEL - dist) / REPEL;   // 0..1, nah = stark
+            f.x += (dx / dist) * force * force * 6;
+            f.y += (dy / dist) * force * force * 6;
+          }
+        }
+
         if (f.y > h + 5) {
           f.y = -5;
           f.x = Math.random() * w;
