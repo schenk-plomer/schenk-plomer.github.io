@@ -1,4 +1,33 @@
+# robots.txt – Schenk & Plomer GmbH
+# Alle Suchmaschinen sind willkommen.
+
 User-agent: *
+Allow: /
+
+# KI-/Antwort-Crawler ausdrücklich erlaubt
+# (GEO: Sichtbarkeit und Zitierfähigkeit in ChatGPT, Perplexity, Google AI-Overview etc.)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://schenk-plomer.de/sitemap.xml
